@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Zerodha Kite Connect App - Home{% endblock %}
+
+{% block content %}
+<div class="jumbotron">
+    <h1 class="display-4">Zerodha Kite Connect App</h1>
+    <p class="lead">Manage your portfolio with EMA-based analysis and automated GTT orders</p>
+    <hr class="my-4">
+    
+    {% if logged_in %}
+    <p>You are currently logged in. You can:</p>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">View Holdings</h5>
+                    <p class="card-text">See your current holdings with EMA analysis and trading signals.</p>
+                    <a href="{{ url_for('holdings') }}" class="btn btn-primary">View Holdings</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Place GTT Orders</h5>
+                    <p class="card-text">Set up GTT orders based on EMA values for your holdings.</p>
+                    <a href="{{ url_for('gtt') }}" class="btn btn-success">Place GTT Orders</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <p>You are not logged in. Please login to access your holdings and place GTT orders.</p>
+    <a class="btn btn-primary btn-lg" href="{{ url_for('login') }}" role="button">Login to Zerodha</a>
+    {% endif %}
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                About This App
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">Features</h5>
+                <ul>
+                    <li>View your Zerodha holdings with current market prices and P&L</li>
+                    <li>Calculate EMA 10 and EMA 20 for all your holdings</li>
+                    <li>Get trading signals based on EMA crossover analysis</li>
+                    <li>Place GTT orders automatically based on EMA values</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Zerodha Kite Connect App - GTT Orders{% endblock %}
+
+{% block content %}
+<h2>Place GTT Orders Based on EMA</h2>
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">Configure GTT Orders</h5>
+        <p class="card-text">
+            Set up GTT (Good Till Triggered) orders for your holdings based on EMA values.
+            These orders will trigger when the price falls below the specified percentage of the EMA.
+        </p>
+        
+        <form method="post">
+            <div class="mb-3">
+                <label for="ema_type" class="form-label">EMA Type</label>
+                <select class="form-select" id="ema_type" name="ema_type">
+                    <option value="EMA10">EMA 10</option>
+                    <option value="EMA20">EMA 20</option>
+                </select>
+                <div class="form-text">Choose which EMA to use as the reference for GTT orders.</div>
+            </div>
+            
+            <div class="mb-3">
+                <label for="percentage" class="form-label">Percentage Below EMA (%)</label>
+                <input type="number" class="form-control" id="percentage" name="percentage" value="2.0" step="0.1" min="0.1" max="10">
+                <div class="form-text">The trigger price will be set this percentage below the selected EMA.</div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Place GTT Orders</button>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+
+<div class="card mt-4">
+    <div class="card-header">
+        How GTT Orders Work
+    </div>
+    <div class="card-body">
+        <h5 class="card-title">About EMA-based GTT Orders</h5>
+        <p>
+            This feature places GTT sell orders for your holdings based on Exponential Moving Averages (EMA).
+            When a stock's price falls below its EMA (minus your specified percentage), the order will trigger.
+        </p>
+        
+        <h6>Benefits:</h6>
+        <ul>
+            <li>Automated risk management based on technical indicators</li>
+            <li>Consistent strategy applied across your entire portfolio</li>
+            <li>Protection against significant downtrends</li>
+        </ul>
+        
+        <div class="alert alert-info">
+            <strong>Note:</strong> Zerodha allows a maximum of 10 active GTT orders per account.
+            If you have existing GTT orders, they will be replaced by the new ones.
+        </div>
+    </div>
+</div>
+{% endblock %}

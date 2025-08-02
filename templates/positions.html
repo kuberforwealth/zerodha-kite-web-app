@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Zerodha Kite Connect App - Positions{% endblock %}
+
+{% block content %}
+<h2>Your Current Positions</h2>
+
+{% if positions %}
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>Symbol</th>
+                <th>Exchange</th>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Average Price</th>
+                <th>Last Price</th>
+                <th>P&L</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for position in positions %}
+            <tr>
+                <td>{{ position.tradingsymbol }}</td>
+                <td>{{ position.exchange }}</td>
+                <td>{{ position.product }}</td>
+                <td>{{ position.quantity }}</td>
+                <td>₹{{ "%.2f"|format(position.average_price) }}</td>
+                <td>₹{{ "%.2f"|format(position.last_price) }}</td>
+                <td class="{{ 'text-success' if position.pnl > 0 else 'text-danger' }}">
+                    ₹{{ "%.2f"|format(position.pnl) }}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="mt-4">
+    <a href="{{ url_for('gtt') }}" class="btn btn-success">Place GTT Orders</a>
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">Back to Home</a>
+</div>
+
+{% else %}
+<div class="alert alert-info">
+    No positions found in your account.
+</div>
+
+<div class="card mt-4">
+    <div class="card-header">
+        Troubleshooting
+    </div>
+    <div class="card-body">
+        <h5 class="card-title">Why am I not seeing my holdings/positions?</h5>
+        <ol>
+            <li>Your Zerodha API key might not have the right permissions</li>
+            <li>You might need to enable "Positions and Holdings" access in your Zerodha Developer settings</li>
+            <li>Your session might have expired - try logging out and back in</li>
+            <li>If you're using a demo account, it might not have any holdings</li>
+        </ol>
+        
+        <h5 class="card-title mt-3">API Status</h5>
+        <div class="alert alert-secondary">
+            <pre>{{ api_status }}</pre>
+        </div>
+    </div>
+</div>
+
+<a href="{{ url_for('index') }}" class="btn btn-secondary">Back to Home</a>
+{% endif %}
+{% endblock %}

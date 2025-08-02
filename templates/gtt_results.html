@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Zerodha Kite Connect App - GTT Order Results{% endblock %}
+
+{% block content %}
+<h2>GTT Order Results</h2>
+
+<div class="alert alert-info">
+    <p>
+        <strong>Configuration:</strong> 
+        Using {{ ema_type }} with {{ percentage }}% below as trigger price
+    </p>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Symbol</th>
+                <th>Status</th>
+                <th>Details</th>
+                <th>Prices</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for result in results %}
+            <tr>
+                <td>{{ result.symbol }}</td>
+                <td>
+                    {% if result.status == 'Success' %}
+                    <span class="badge bg-success">Success</span>
+                    {% elif result.status == 'Skipped' %}
+                    <span class="badge bg-warning">Skipped</span>
+                    {% else %}
+                    <span class="badge bg-danger">Failed</span>
+                    {% endif %}
+                </td>
+                <td>{{ result.message }}</td>
+                <td>
+                    {% if result.status == 'Success' %}
+                    <small>
+                        LTP: ₹{{ "%.2f"|format(result.ltp) }}<br>
+                        {{ ema_type }}: ₹{{ "%.2f"|format(result.ema_value) }}<br>
+                        Trigger: ₹{{ "%.2f"|format(result.trigger_price) }}
+                    </small>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="mt-4">
+    <a href="{{ url_for('gtt') }}" class="btn btn-primary">Place More GTT Orders</a>
+    <a href="{{ url_for('holdings') }}" class="btn btn-info">View Holdings</a>
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">Back to Home</a>
+</div>
+{% endblock %}
